@@ -10,7 +10,7 @@ See http://www.elastic.co/guide/en/elasticsearch/reference/1.4/modules-snapshots
         }
     }'
 
-    $ curl -XPUT "http://127.0.0.1:9200/_snapshot/es_backup/all?wait_for_completion=true"
+    $ curl -XPUT "http://127.0.0.1:9200/_snapshot/es_backup/all?wait_for_completion=true" -d '{ "indices" : "collector", "ignore_unavailable" : true, "include_global_state" : false }'
 
 ##Restore ElasticSearch Snapshot
 
